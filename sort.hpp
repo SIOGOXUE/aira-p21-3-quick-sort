@@ -26,7 +26,7 @@ T median_( const T& first, const T& middle, const T& last, const Compare& comp )
 }
 
 template< typename T, typename Compare >
-T* split_( T* first, T* last, const Compare& comp )
+T* partition_( T* first, T* last, const Compare& comp )
 {
     T* middle = first + ( last - first ) / 2;
     const T median = median_( *first, *middle, *( last - 1 ), comp );
@@ -82,7 +82,7 @@ void sort( T* first, T* last, const Compare& comp )
 
     while ( last - first > INSERTION_SORT_THRESHOLD )
     {
-        T* pivot = split_( first, last, comp );
+        T* pivot = partition_( first, last, comp );
         const std::ptrdiff_t leftSize = pivot - first;
         const std::ptrdiff_t rightSize = last - pivot;
 
