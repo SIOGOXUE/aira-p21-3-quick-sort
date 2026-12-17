@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <utility>
 
-constexpr int INSERTION_SORT_THRESHOLD = 48;
+int INSERTION_SORT_THRESHOLD = 48;
 
 template< typename T, typename Compare >
 T median_( const T& first, const T& middle, const T& last, const Compare& comp )

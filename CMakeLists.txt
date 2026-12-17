@@ -50,3 +50,23 @@ endif()
 
 enable_testing()
 add_test(NAME sort_tests COMMAND sort_tests)
+
+add_executable(threshold_benchmark
+    tests/threshold_benchmark.cpp
+)
+
+target_include_directories(threshold_benchmark PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+set_target_properties(threshold_benchmark PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+)
+
+if(MSVC)
+    target_compile_options(threshold_benchmark PRIVATE /O2 /DNDEBUG /W4 /utf-8)
+else()
+    target_compile_options(threshold_benchmark PRIVATE -O2 -DNDEBUG -Wall -Wextra -Wpedantic)
+endif()
